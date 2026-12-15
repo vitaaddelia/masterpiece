@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonza: Designing a Trustworthy AI Meal Plan | Vita Addelia</title>
+<meta name="description" content="An AI dog meal-plan subscription that keeps learning after checkout: the AI proposes, explains why, and the owner confirms every change. A UX-for-AI case study by Vita Addelia, now in staging.">
+<meta property="og:title" content="Bonza: Designing a Trustworthy AI Meal Plan | Vita Addelia">
+<meta property="og:description" content="An AI dog meal-plan subscription that keeps learning after checkout: the AI proposes, explains why, and the owner confirms every change. A UX-for-AI case study by Vita Addelia, now in staging.">
+<meta property="og:image" content="https://vitadesign.vercel.app/Images/og-bonza.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9eef7">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="css/style.css?v=70f7e2e7">
+<link rel="stylesheet" href="css/content.css?v=a52591ad">
+</head>
+<body>
+<div class="card">
+<canvas class="bg-fluid" aria-hidden="true"></canvas>
+<canvas class="bg-pixels" aria-hidden="true"></canvas>
+<div class="scroller">
+<header class="topbar">
+  <nav class="nav" aria-label="Main">
+    <a class="nav__logo" href="index.html" aria-label="Vita Addelia, home"><img src="assets/brand/logo-head.webp" alt="" width="30" height="30"><span>vita<b>.</b></span></a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
+    <div class="nav__items" id="nav-items"><a class="nav__item" href="index.html"><small>1</small><span data-roll="Home"></span></a><a class="nav__item" href="about.html"><small>2</small><span data-roll="About"></span></a><a class="nav__item" href="works.html" aria-current="page"><small>3</small><span data-roll="Works"></span></a><a class="nav__item" href="writing.html"><small>4</small><span data-roll="Writing"></span></a><a class="nav__item" href="contact.html"><small>5</small><span data-roll="Contact"></span></a></div>
+  </nav>
+  <div class="actions">
+    <span class="pill pill--where">Remote · works from anywhere</span>
+    <span class="pill"><span class="dot" aria-hidden="true"></span>Now at BlazeCommerce</span>
+    <a class="pill pill--dark" href="mailto:hola.vitaaddelia@gmail.com"><span data-roll="Contact me"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.3 14c-.4 0-.7-.1-.9-.4A1.3 1.3 0 0 1 2 12.7V3.3c0-.4.1-.7.4-.9.2-.3.5-.4.9-.4H8v1.3H3.3v9.4h9.4V8H14v4.7c0 .4-.1.7-.4.9-.2.3-.5.4-.9.4H3.3Zm3.2-3.5-1-1 6.2-6.2H9.3V2H14v4.7h-1.3V4.3l-6.2 6.2Z"/></svg></a>
+  </div>
+</header>
+<main class="content" id="top">
+<div id="main-content" class="cs-layout">
+  <aside class="cs-sidebar">
+    <a href="works.html" class="cs-back"><svg class="" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg> Back to work</a>
+    <nav class="cs-nav" aria-label="On this page">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#problem">Problem</a>
+      <a href="#principles">Principles</a>
+      <a href="#trust-model">Trust Model</a>
+      <a href="#solution">Onboarding</a>
+      <a href="#adjustment-loop">After Checkout</a>
+      <a href="#design-decisions">Decisions</a>
+      <a href="#measuring">Measuring Success</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+  </aside>
+  <article class="cs-main">
+    <details class="cs-toc" data-lenis-prevent>
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#problem">Problem</a>
+      <a href="#principles">Principles</a>
+      <a href="#trust-model">Trust Model</a>
+      <a href="#solution">Onboarding</a>
+      <a href="#adjustment-loop">After Checkout</a>
+      <a href="#design-decisions">Decisions</a>
+      <a href="#measuring">Measuring Success</a>
+      <a href="#reflection">Reflection</a>
+      </nav>
+    </details>
+    <div class="cs-eyebrow">BONZA &middot; AI PRODUCT &middot; 2025</div>
+    <h1 class="cs-title">An AI meal plan that proposes, explains, and waits for a yes</h1>
+
+    <div class="cs-hero">
+      <img src="Images/Bonza-HERO.gif" alt="Bonza AI dog meal-plan quiz and result page" />
+    </div>
+
+    <div class="cs-meta-row">
+      <div>
+        <span class="cs-meta-label">ROLE</span>
+        <span class="cs-meta-value">Product Designer: strategy, AI behaviour, UX, UI, developer handoff</span>
+      </div>
+      <div>
+        <span class="cs-meta-label">TIMELINE</span>
+        <span class="cs-meta-value">3 months</span>
+      </div>
+      <div>
+        <span class="cs-meta-label">TEAM</span>
+        <span class="cs-meta-value">Designers, developers,<br />a manager and QA</span>
+      </div>
+      <div>
+        <span class="cs-meta-label">SKILLS</span>
+        <span class="cs-meta-value">UX for AI<br />Product Strategy<br />Systems Thinking</span>
+      </div>
+    </div>
+
+    <div class="cs-summary">
+      <div><span class="cs-meta-label">OUTCOME</span><p>In staging: a plan that keeps adjusting after checkout, with a success plan ready for launch. No live data yet.</p></div>
+      <div><span class="cs-meta-label">CONSTRAINT</span><p>Built on WooCommerce: every AI change must map to a product variation swap or a renewal interval change.</p></div>
+      <div><span class="cs-meta-label">KEY DECISION</span><p>The AI never changes a paid order on its own. It proposes, explains why, and the owner confirms.</p></div>
+      <div><span class="cs-meta-label">TRADE-OFF</span><p>One question every 2 weeks instead of a weekly survey: less data, but owners actually answer.</p></div>
+    </div>
+
+    <section id="overview">
+      <div class="cs-eyebrow">OVERVIEW</div>
+      <h2>Every dog food subscription is smart at signup, then frozen. I designed one that keeps learning, without taking control away from the owner.</h2>
+      <p class="cs-intro">Bonza is a dog meal-plan subscription. Like every competitor, it used a short quiz and a fixed formula to set a portion and recipe once. But dogs change: they gain weight, slow down, get older, go off their food. The plan didn't.</p>
+      <p>I redesigned the experience so the quiz is only the starting point. After checkout, an AI layer reads small signals the owner can give in two seconds (weight, leftovers, energy, stool quality) and suggests adjustments the way a good vet nutritionist would. The hard part wasn't the AI. It was designing when the AI is allowed to act, how it explains itself, and what happens when it isn't sure.</p>
+    </section>
+
+    <section id="problem">
+      <div class="cs-eyebrow">PROBLEM</div>
+      <h2>The category stops paying attention the moment you pay.</h2>
+      <p>A competitive review of tails.com, Butternut Box and Different Dog showed the same gap everywhere: plans only change when the owner notices a problem and goes into settings to fix it.</p>
+
+      <div class="cs-diagram-box">
+        <span class="cs-diagram-caption">WHAT HAPPENS AFTER SIGNUP</span>
+        <div class="cs-diagram-row">
+          <div class="cs-diagram-chip">Competitors: owner has to notice and act</div>
+          <div class="cs-diagram-chip">Some recipe reasoning shown at signup</div>
+          <div class="cs-diagram-chip cs-diagram-chip--accent">Bonza + AI: proactive check-ins every ~2 weeks</div>
+        </div>
+      </div>
+
+      <div class="cs-col-3">
+        <div>
+          <h3>The plan goes stale</h3>
+          <p>Age, weight, activity and health change. The portion doesn't, unless the owner remembers to edit it.</p>
+        </div>
+        <div>
+          <h3>Nobody knows if it's working</h3>
+          <p>Leftover food or a dog going off a recipe isn't captured anywhere. The subscription keeps shipping the same thing.</p>
+        </div>
+        <div>
+          <h3>Fixing it feels like starting over</h3>
+          <p>Redoing a 5-step quiz feels like admitting the first answer was wrong. Cancelling is easier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="cs-eyebrow">PRINCIPLES</div>
+      <h2>Three rules every AI behaviour had to follow.</h2>
+      <p>Before designing screens, I wrote the rules the AI would be held to. They settled most later debates, because any idea that broke a rule was out.</p>
+      <div class="cs-col-3">
+        <div>
+          <h3>1. Propose, never impose</h3>
+          <p>The owner is paying for every delivery. The AI can suggest any change, but nothing in a paid order changes without a yes.</p>
+        </div>
+        <div>
+          <h3>2. Always show the why</h3>
+          <p>Every suggestion comes with one plain-language reason tied to what the owner told us: "Bella left food twice this month, so we suggest a smaller portion."</p>
+        </div>
+        <div>
+          <h3>3. Know its limits</h3>
+          <p>The AI adjusts food, not health. Anything that looks medical goes to a vet, using the "worth speaking to your vet" framing Bonza already trusts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust-model">
+      <div class="cs-eyebrow">TRUST MODEL</div>
+      <h2>What the AI does alone, what it asks about, and what it never touches.</h2>
+      <p>Deciding the AI's level of autonomy was the core design decision. I split every possible action into three levels, based on the cost of the AI being wrong.</p>
+      <div class="cs-col-3">
+        <div>
+          <h3>Does on its own</h3>
+          <p>Personalizes copy with the dog's name, writes the plain-language reasoning on the result page, schedules the next check-in. Low risk, easy to ignore.</p>
+        </div>
+        <div>
+          <h3>Proposes, owner confirms</h3>
+          <p>Portion size, recipe mix, bag size and delivery frequency. These change what the owner pays for and what the dog eats, so they always need a yes.</p>
+        </div>
+        <div>
+          <h3>Never does</h3>
+          <p>Makes medical claims, diagnoses conditions, or changes a paid subscription automatically. Health concerns are sent to a vet instead.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution">
+      <div class="cs-eyebrow">ONBOARDING</div>
+      <h2>A 5-step quiz that gives the AI a starting point, not a final answer.</h2>
+      <p>I kept Bonza's familiar 5-step structure so existing owners wouldn't have to relearn it. What changed is what happens with the answers: they feed an AI model instead of a fixed lookup table, and every step has a clear job.</p>
+
+      <div class="cs-flow-row">
+        <div class="cs-flow-img"><img loading="lazy" src="Images/Bonza-step 1.gif" alt="About your dog step" /></div>
+        <div class="cs-flow-copy">
+          <h3>1. About your dog</h3>
+          <p>Name, sex and basic profile. No calculation yet, but it personalizes every screen and message that follows ("Bella's daily portion", not "your dog's daily portion"), which makes the AI feel attentive rather than generic.</p>
+        </div>
+      </div>
+
+      <div class="cs-flow-row">
+        <div class="cs-flow-img"><img loading="lazy" src="Images/Bonza-step 2.gif" alt="Breed and age step" /></div>
+        <div class="cs-flow-copy">
+          <h3>2. Breed and age</h3>
+          <p>Sets the calorie baseline. Age changes how many calories a dog burns more than most owners expect, so this step quietly does the heaviest lifting.</p>
+        </div>
+      </div>
+
+      <div class="cs-flow-row">
+        <div class="cs-flow-img"><img loading="lazy" src="Images/Bonza-step 3.gif" alt="Size, shape, and activity step" /></div>
+        <div class="cs-flow-copy">
+          <h3>3. Size, shape, and activity</h3>
+          <p>Weight, body condition in everyday words ("a little thin", "ideal", "carrying a bit extra") and daily exercise. Plain language gets more honest answers than asking owners to score their dog.</p>
+        </div>
+      </div>
+
+      <div class="cs-flow-row">
+        <div class="cs-flow-img"><img loading="lazy" src="Images/Bonza-step 4.gif" alt="Health step" /></div>
+        <div class="cs-flow-copy">
+          <h3>4. Health</h3>
+          <p>Condition tags like joints, digestion, weight management and anxiety. They steer which ingredients the recipe prioritizes but never the calorie number, and higher-stakes conditions trigger a "worth speaking to your vet" note. This is principle 3 in action.</p>
+        </div>
+      </div>
+
+      <div class="cs-flow-row">
+        <div class="cs-flow-img"><img loading="lazy" src="Images/Bonza-step 5.gif" alt="Current food step" /></div>
+        <div class="cs-flow-copy">
+          <h3>5. Current food</h3>
+          <p>What the dog eats now and how much of the diet Bonza should cover (25/50/75/100%). Used for transition planning and bag size, not the core calculation.</p>
+        </div>
+      </div>
+
+      <div class="cs-flow-row">
+        <div class="cs-flow-img"><img loading="lazy" src="Images/Bonza-step 6.gif" alt="AI-generated result page" /></div>
+        <div class="cs-flow-copy">
+          <h3>Result page: the first proof the AI can explain itself</h3>
+          <p>The model generates the starting portion, recipe mix and bag size, and writes the reason for each in plain language for that specific dog. Bonza's existing "what's in there for Bella" copy was already close to this pattern; the AI makes it specific instead of templated. This is where owners first learn that the plan will explain itself, which sets up trust for every suggestion after checkout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="adjustment-loop">
+      <div class="cs-eyebrow">AFTER CHECKOUT</div>
+      <h2>The adjustment loop: small signals in, clear proposals out, owner decides.</h2>
+      <p>This is the part no competitor has. Every two weeks, the owner gets one conversational question. The AI combines the answers over time and only speaks up when there's enough evidence to suggest a change.</p>
+
+      <div class="cs-diagram-box">
+        <span class="cs-diagram-caption">ONE CYCLE</span>
+        <div class="cs-diagram-row">
+          <div class="cs-diagram-chip">1. One-question check-in: "Did Bella finish her bowl today?"</div>
+          <div class="cs-diagram-chip">2. AI looks at the pattern, not a single answer</div>
+          <div class="cs-diagram-chip">3. Proposal with one plain reason</div>
+          <div class="cs-diagram-chip cs-diagram-chip--accent">4. Owner accepts, edits or declines</div>
+          <div class="cs-diagram-chip">5. Change applies from the next delivery</div>
+        </div>
+      </div>
+
+      <h3>Designing for the states beyond the happy path</h3>
+      <p>An AI feature is only as trustworthy as its worst moment, so I designed what happens when things don't go to plan:</p>
+      <div class="cs-col-2">
+        <div>
+          <h3>The owner doesn't reply</h3>
+          <p>Nothing changes. Silence is never treated as a yes. The plan keeps shipping as it is, and the next check-in arrives as normal.</p>
+        </div>
+        <div>
+          <h3>The AI isn't sure</h3>
+          <p>With too few or mixed signals, the AI asks one follow-up question instead of guessing. It never proposes a change it can't explain.</p>
+        </div>
+        <div>
+          <h3>Something looks medical</h3>
+          <p>If answers suggest a health problem rather than a food problem, the AI doesn't adjust food. It suggests speaking to a vet, and the plan stays as it is.</p>
+        </div>
+        <div>
+          <h3>The owner says no</h3>
+          <p>Declining is one tap and needs no explanation. The plan stays unchanged and the AI doesn't repeat the same suggestion next cycle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-decisions">
+      <div class="cs-eyebrow">DECISIONS &amp; TRADE-OFFS</div>
+      <h2>Three calls that shaped the product, and what I gave up for each.</h2>
+
+      <h3>1. One question every 2 weeks, not a weekly survey</h3>
+      <p><strong>Considered:</strong> a short weekly in-app survey, as thorough as the onboarding quiz. More data, better adjustments on paper.<br />
+      <strong>Chose:</strong> a single push-style question every two weeks, worded like a person would ask it ("Did Bella finish her bowl today?", not "Rate food consumption 1&ndash;5").<br />
+      <strong>Why:</strong> people subscribe to a meal plan so they can stop thinking about it. A weekly survey turns it into a chore, and an AI with no answers learns nothing. I traded data density for response rate.</p>
+
+      <h3>2. Owner confirms every change, instead of auto-adjusting</h3>
+      <p><strong>Considered:</strong> letting the AI apply small portion changes automatically, which would feel more magical.<br />
+      <strong>Chose:</strong> every change to a paid order is a proposal the owner accepts, edits or declines.<br />
+      <strong>Why:</strong> one wrong automatic change to food or billing could break trust in the whole feature. A confirmation step costs one tap; losing trust costs the subscription.</p>
+
+      <h3>3. Design inside WooCommerce, not around it</h3>
+      <p><strong>Considered:</strong> a custom adjustment engine with freeform recommendations.<br />
+      <strong>Chose:</strong> every AI proposal maps to something WooCommerce Subscriptions already supports: swapping a product variation (recipe and bag size) or changing the renewal interval. Account pages reuse the native pause, skip and cancel patterns owners already know.<br />
+      <strong>Why:</strong> it could ship without a custom backend, and the AI feels like part of the store rather than a bolted-on app. The cost: the AI can only suggest changes the store can actually sell.</p>
+    </section>
+
+    <section id="measuring">
+      <div class="cs-eyebrow">MEASURING SUCCESS</div>
+      <h2>In staging now. Here's how I'll know if it works.</h2>
+      <p>Bonza is in staging. I'm checking the five quiz steps, the result page and the subscription screens against their expected states across common screen sizes before launch. There's no live data yet, so instead of guessing at results, I defined what success looks like before launch:</p>
+      <div class="cs-col-3">
+        <div>
+          <h3>Do owners answer?</h3>
+          <p><strong>Check-in response rate.</strong> If people don't reply, the AI can't learn. This tests the "one question" bet.</p>
+        </div>
+        <div>
+          <h3>Do they trust the suggestions?</h3>
+          <p><strong>Proposal acceptance rate,</strong> plus how often owners edit before accepting. Low acceptance means the reasoning isn't convincing.</p>
+        </div>
+        <div>
+          <h3>Does it keep them?</h3>
+          <p><strong>Retention and cancellations</strong> compared with the old fixed plan. The business case is that a plan that adapts is a plan people keep.</p>
+        </div>
+      </div>
+      <p><em>This section will be updated with real numbers after launch.</em></p>
+    </section>
+
+    <section id="reflection">
+      <div class="cs-eyebrow">REFLECTION</div>
+      <h2>What this project taught me about designing AI.</h2>
+
+      <div class="cs-col-2">
+        <div>
+          <h3>Autonomy is a design decision, not a model setting.</h3>
+          <p>The most important work wasn't the quiz or the screens. It was deciding, action by action, how much the AI is allowed to do on its own based on the cost of being wrong.</p>
+        </div>
+        <div>
+          <h3>The AI is only as good as a two-second answer.</h3>
+          <p>A smart adjustment model is worthless if owners don't respond. The real problem was behavioural, not computational.</p>
+        </div>
+        <div>
+          <h3>A good calculator isn't a relationship.</h3>
+          <p>Bonza already got the first calculation right. The value is in the months after, which almost nobody in this category designs for.</p>
+        </div>
+        <div>
+          <h3>What I'd do next</h3>
+          <p>Test the wording of proposals with real owners after launch, and use acceptance and decline reasons to tune when the AI speaks up and how it explains itself.</p>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</div>
+<section class="next-case" data-tone="dark" aria-labelledby="next-title">
+  <p class="eyebrow">Next case study</p>
+  <h2 class="d2" id="next-title">Doctors can't read their payslip</h2>
+  <p>Redesigning how doctors read their pay inside a healthcare ERP.</p>
+  <a class="rbtn light" href="case-study-notes-payslip.html"><span class="lbl">Read case study</span></a>
+</section>
+</main>
+<footer class="footer">
+  <p class="footer__copy">© 2026 Vita Addelia</p>
+  <ul class="footer__links">
+    <li><a href="https://www.linkedin.com/in/vitaaddelia/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="mailto:hola.vitaaddelia@gmail.com">Email</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="Vita-Addelia-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+  </ul>
+</footer>
+</div>
+</div>
+<script>window.SITE_GREETINGS = ['welcome!', "hi, I'm Vita", 'drag the icons around', 'hover a project to peek', 'I find the angle that sells', 'then I design the page'];</script>
+<script src="js/main.js?v=a7cf659f" defer></script>
+</body>
+</html>

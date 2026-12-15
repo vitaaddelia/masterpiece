@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-Assisted QA Automation Case Study | Vita Addelia</title>
+<meta name="description" content="How Vita Addelia built 413 automated UI tests across 200+ pages with Ghost Inspector and Claude AI, run with one API call after every deployment.">
+<meta property="og:title" content="AI-Assisted QA Automation Case Study | Vita Addelia">
+<meta property="og:description" content="How Vita Addelia built 413 automated UI tests across 200+ pages with Ghost Inspector and Claude AI, run with one API call after every deployment.">
+<meta property="og:image" content="https://vitadesign.vercel.app/Images/og-qa-automation.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9eef7">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="css/style.css?v=70f7e2e7">
+<link rel="stylesheet" href="css/content.css?v=a52591ad">
+</head>
+<body>
+<div class="card">
+<canvas class="bg-fluid" aria-hidden="true"></canvas>
+<canvas class="bg-pixels" aria-hidden="true"></canvas>
+<div class="scroller">
+<header class="topbar">
+  <nav class="nav" aria-label="Main">
+    <a class="nav__logo" href="index.html" aria-label="Vita Addelia, home"><img src="assets/brand/logo-head.webp" alt="" width="30" height="30"><span>vita<b>.</b></span></a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-items"><span></span><span></span></button>
+    <div class="nav__items" id="nav-items"><a class="nav__item" href="index.html"><small>1</small><span data-roll="Home"></span></a><a class="nav__item" href="about.html"><small>2</small><span data-roll="About"></span></a><a class="nav__item" href="works.html" aria-current="page"><small>3</small><span data-roll="Works"></span></a><a class="nav__item" href="writing.html"><small>4</small><span data-roll="Writing"></span></a><a class="nav__item" href="contact.html"><small>5</small><span data-roll="Contact"></span></a></div>
+  </nav>
+  <div class="actions">
+    <span class="pill pill--where">Remote · works from anywhere</span>
+    <span class="pill"><span class="dot" aria-hidden="true"></span>Now at BlazeCommerce</span>
+    <a class="pill pill--dark" href="mailto:hola.vitaaddelia@gmail.com"><span data-roll="Contact me"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.3 14c-.4 0-.7-.1-.9-.4A1.3 1.3 0 0 1 2 12.7V3.3c0-.4.1-.7.4-.9.2-.3.5-.4.9-.4H8v1.3H3.3v9.4h9.4V8H14v4.7c0 .4-.1.7-.4.9-.2.3-.5.4-.9.4H3.3Zm3.2-3.5-1-1 6.2-6.2H9.3V2H14v4.7h-1.3V4.3l-6.2 6.2Z"/></svg></a>
+  </div>
+</header>
+<main class="content" id="top">
+<div id="main-content" class="cs-layout">
+  <aside class="cs-sidebar">
+    <a href="works.html" class="cs-back"><svg class="" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg> Back to work</a>
+    <nav class="cs-nav" aria-label="On this page">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#problem">The problem</a>
+      <a href="#approach">My approach</a>
+      <a href="#ai">Where AI came in</a>
+      <a href="#interactions">Testing interactions</a>
+      <a href="#result">The result</a>
+      <a href="#impact">Impact</a>
+      <a href="#takeaway">What this shows</a>
+    </nav>
+  </aside>
+  <article class="cs-main">
+    <details class="cs-toc" data-lenis-prevent>
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#problem">The problem</a>
+      <a href="#approach">My approach</a>
+      <a href="#ai">Where AI came in</a>
+      <a href="#interactions">Testing interactions</a>
+      <a href="#result">The result</a>
+      <a href="#impact">Impact</a>
+      <a href="#takeaway">What this shows</a>
+      </nav>
+    </details>
+    <div class="cs-eyebrow">PRODUCT DESIGNER · AI-ASSISTED QA</div>
+    <h1 class="cs-title">I build designs. I also make sure they actually work.</h1>
+    <div class="cs-bigword" aria-hidden="true">QA</div>
+    <div class="cs-meta-row">
+      <div><span class="cs-meta-label">Role</span><span class="cs-meta-value">Product Designer</span></div>
+      <div><span class="cs-meta-label">Tools</span><span class="cs-meta-value">Ghost Inspector + Claude AI</span></div>
+      <div><span class="cs-meta-label">Tests built</span><span class="cs-meta-value">413</span></div>
+      <div><span class="cs-meta-label">Pages covered</span><span class="cs-meta-value">200+</span></div>
+    </div>
+    <div class="cs-summary">
+      <div><span class="cs-meta-label">Outcome</span><p>413 automated tests across 200+ pages, run with a single API call after each deployment.</p></div>
+      <div><span class="cs-meta-label">Constraint</span><p>Manually verifying 200 pages on desktop and mobile after every deployment took hours and was inconsistent by nature.</p></div>
+      <div><span class="cs-meta-label">Key decision</span><p>Prioritize coverage by user and business impact, and test interactive states, not just page loads.</p></div>
+      <div><span class="cs-meta-label">Trade-off</span><p>Sampled coverage for 100+ documentation sub-pages instead of testing every URL.</p></div>
+    </div>
+
+    <section id="overview">
+      <div class="cs-eyebrow">OVERVIEW</div>
+      <h2>Most designers hand off and hope for the best.</h2>
+      <p class="cs-intro">I built a fully automated QA system using <strong>Ghost Inspector</strong> and <strong>Claude AI</strong> that verifies every page, every pop-up, and every interaction was delivered exactly as I designed it, with only a minimal final check needed from me at the end. The site had over 200 pages covering everything from product listings and checkout flows to video guides, support documentation, and software user guides.</p>
+    </section>
+
+    <section id="problem">
+      <div class="cs-eyebrow">01 · THE PROBLEM</div>
+      <h2>Designs ship. Things break quietly.</h2>
+      <p>After a development handoff, things break in ways that are easy to miss. These kinds of issues are not caught in a standard dev review because developers test functionality, not design intent.</p>
+      <blockquote class="cs-quote">But manually verifying 200 pages across desktop and mobile after every single deployment is hours of work. It is also inconsistent by nature.</blockquote>
+      <p>What I needed was a way to turn my design knowledge into automated tests. Tests that run after every deployment.</p>
+      <figure class="cs-figure"><img src="https://framerusercontent.com/images/F9wtGXWAa6yBfUNEYBJCp9vIY.png?scale-down-to=1024&width=1512&height=1679" srcset="https://framerusercontent.com/images/F9wtGXWAa6yBfUNEYBJCp9vIY.png?scale-down-to=512&width=1512&height=1679 512w, https://framerusercontent.com/images/F9wtGXWAa6yBfUNEYBJCp9vIY.png?scale-down-to=1024&width=1512&height=1679 1024w" sizes="(min-width: 900px) 800px, 100vw" width="1512" height="1679" alt="A comparison of manual QA coverage against automated QA coverage" loading="lazy" decoding="async" /><figcaption>Manual QA is partial by nature. Automated QA is complete by design.</figcaption></figure>
+    </section>
+
+    <section id="approach">
+      <div class="cs-eyebrow">02 · MY APPROACH</div>
+      <h2>Think like a designer. Test like a machine.</h2>
+      <p>The first question was not how to build the tests. It was what to test. A 200+ page site cannot be covered at equal depth everywhere. I prioritized coverage based on how much a broken experience on any given page would hurt a real user and the business behind it.</p>
+      <div class="cs-col-2">
+        <div><h3>Interactive components first</h3><p>Mini cart open state, off-canvas mobile menu, navigation drawer, wishlist page.</p></div>
+        <div><h3>Commerce and conversion pages</h3><p>Product pages, checkout, cart, free trial pages. A broken experience here has a direct revenue impact.</p></div>
+        <div><h3>Marketing and support content</h3><p>Testimonials, downloads, software guides, support library. Important for user trust and organic search performance.</p></div>
+        <div><h3>Deep documentation as sampled coverage</h3><p>The site has 100+ video and guide sub-pages. Rather than testing every individual URL, I tested section landing pages plus a representative sample from each category.</p></div>
+      </div>
+      <p>Every test follows a pattern that mirrors exactly how I would manually review a page.</p>
+      <div class="cs-code"><span class="cap">Base test pattern for every page</span><pre><code><span class="c">// Open the page</span>
+{ &quot;command&quot;: &quot;open&quot;, &quot;value&quot;: &quot;/page-path/&quot; }
+
+<span class="c">// Screenshot as visual proof it rendered correctly</span>
+{ &quot;command&quot;: &quot;screenshot&quot; }
+
+<span class="c">// Confirm a reliable core element is present</span>
+{ &quot;command&quot;: &quot;assertElementPresent&quot;, &quot;target&quot;: &quot;main&quot; }</code></pre></div>
+    </section>
+
+    <section id="ai">
+      <div class="cs-eyebrow">03 · WHERE AI CAME IN</div>
+      <h2>Claude wrote the tests. I directed the thinking.</h2>
+      <p>Writing 50+ Ghost Inspector tests by hand in JSON is technically possible. But the time cost makes it the kind of task that never actually gets done. That is exactly where Claude AI became a genuine force multiplier. I described what I needed in plain language, and Claude generated the complete test JSON, suggested the right CSS selectors for the Blocksy WordPress theme, and flagged which assertions should be hard failures versus optional.</p>
+      <blockquote class="cs-quote">Claude handled the translation from design intent to working test code. I stayed focused on knowing what to test and why it mattered.</blockquote>
+      <ul class="cs-list"><li>Identified the correct CSS selectors for Blocksy theme components without requiring manual DOM inspection for every element</li><li>Generated complete Ghost Inspector JSON payloads with correct step format, sequence numbers, and optional flags, ready to deploy via the API immediately</li><li>Structured the prioritization logic across 200+ pages so coverage was meaningful rather than just large in number</li><li>Built the sampled documentation approach that kept the suite manageable without losing meaningful coverage of deep content sections</li><li>Provided the exact API calls needed to create new tests, update existing ones, and trigger full suite execution</li></ul>
+      <figure class="cs-figure"><img src="https://framerusercontent.com/images/CFjHbPmgbyofZ2o9YQ7YaNgt78I.png?scale-down-to=1024&width=2400&height=1100" srcset="https://framerusercontent.com/images/CFjHbPmgbyofZ2o9YQ7YaNgt78I.png?scale-down-to=512&width=2400&height=1100 512w, https://framerusercontent.com/images/CFjHbPmgbyofZ2o9YQ7YaNgt78I.png?scale-down-to=1024&width=2400&height=1100 1024w, https://framerusercontent.com/images/CFjHbPmgbyofZ2o9YQ7YaNgt78I.png?scale-down-to=2048&width=2400&height=1100 2048w" sizes="(min-width: 900px) 800px, 100vw" width="2400" height="1100" alt="A conversation with Claude where test requirements go in and Ghost Inspector JSON comes out" loading="lazy" decoding="async" /><figcaption>The Claude AI conversation was the bridge between design knowledge and working test code. Context in, deployable tests out.</figcaption></figure>
+    </section>
+
+    <section id="interactions">
+      <div class="cs-eyebrow">04 · TESTING INTERACTIONS</div>
+      <h2>Not just pages. The states inside them.</h2>
+      <p>The most important shift in this project was testing actual UI interactions. What this system checks is whether clicking the cart icon opens the cart, whether the mobile menu drawer animates in fully, and whether the close button on that drawer responds. These are the things that reflect design intent, and they are the things that most QA processes skip entirely.</p>
+      <h3>Mini cart open state</h3>
+      <p>The original test suite had mini cart tests, but they only confirmed the cart widget existed somewhere in the DOM. They never triggered the open state. I rewrote them to simulate exactly what a real user does: land on a page, click the cart icon, wait for the dropdown to appear, and capture a screenshot of the live open state.</p>
+      <div class="cs-code"><span class="cap">Mini cart interaction test: desktop at 1280x800</span><pre><code><span class="c">// Land on the homepage</span>
+{ &quot;command&quot;: &quot;open&quot;, &quot;value&quot;: &quot;/&quot; }
+
+<span class="c">// Click the header cart icon</span>
+{ &quot;command&quot;: &quot;click&quot;, &quot;target&quot;: &quot;.ct-header-cart&quot; }
+
+<span class="c">// Wait for the dropdown to fully appear</span>
+{ &quot;command&quot;: &quot;waitForElementPresent&quot;, &quot;target&quot;: &quot;.woocommerce-mini-cart&quot; }
+
+<span class="c">// Screenshot the open state: this is the design being verified</span>
+{ &quot;command&quot;: &quot;screenshot&quot; }
+
+<span class="c">// Assert cart content is present as a soft check</span>
+{ &quot;command&quot;: &quot;assertElementPresent&quot;, &quot;target&quot;: &quot;.woocommerce-mini-cart&quot;, &quot;optional&quot;: true }</code></pre></div>
+      <figure class="cs-figure"><img src="https://framerusercontent.com/images/jlXDqYfLIlKWmmXHmlym9IdSh0.png?scale-down-to=1024&width=1192&height=1143" srcset="https://framerusercontent.com/images/jlXDqYfLIlKWmmXHmlym9IdSh0.png?scale-down-to=512&width=1192&height=1143 512w, https://framerusercontent.com/images/jlXDqYfLIlKWmmXHmlym9IdSh0.png?scale-down-to=1024&width=1192&height=1143 1024w" sizes="(min-width: 900px) 800px, 100vw" width="1192" height="1143" alt="The mini cart in its open state, captured by the automated test" loading="lazy" decoding="async" /><figcaption>The test captures the full open state of the mini cart. This is the state I designed. This is what the test verifies every time.</figcaption></figure>
+      <h3>Mobile off-canvas navigation</h3>
+      <p>At a 375x812 viewport, the navigation collapses into an off-canvas drawer triggered by a hamburger icon. This is one of the most visually distinctive components on mobile. The test clicks the toggle, waits for the drawer to animate in completely, and screenshots the full open state. Desktop and mobile are treated as completely separate test contexts because their failure modes have almost no overlap.</p>
+    </section>
+
+    <section id="result">
+      <div class="cs-eyebrow">05 · THE RESULT</div>
+      <h2>A full site under automated watch.</h2>
+      <div class="cs-stats">
+        <div class="cs-stat"><span class="n">413</span><p>Tests after the build-out</p></div>
+        <div class="cs-stat"><span class="n">2&times;</span><p>Desktop and mobile pairs for every key interaction</p></div>
+        <div class="cs-stat"><span class="n">200+</span><p>Pages with verified coverage</p></div>
+      </div>
+      <p>Every major page category now has a defined test strategy. Interactive commercial pages get both desktop and mobile variants. Marketing and educational pages get standard desktop tests. Deep documentation sections get sampled coverage that stays representative without being exhaustive.</p>
+      <p>Running the entire suite is a single API call. Ghost Inspector spins up headless Chrome instances, visits every page, triggers every interactive component, and returns pass and fail results with screenshots at each step. When something fails, I know exactly which step broke and what the browser saw at that exact moment. The manual review I do afterward is minimal: a quick scan of flagged items rather than a full site walkthrough from scratch.</p>
+      <div class="cs-code"><span class="cap">Execute the full suite via API</span><pre><code>curl -s &quot;https://api.ghostinspector.com/v1/suites/[SUITE_ID]/execute/
+  ?apiKey=[API_KEY]&amp;immediate=1&quot;</code></pre></div>
+    </section>
+
+    <section id="impact">
+      <div class="cs-eyebrow">06 · IMPACT</div>
+      <h2>Design intent. Actually protected.</h2>
+      <h3>From reactive to proactive.</h3>
+      <p>Before this system, catching a broken interaction meant someone had to stumble across it: a designer, a client, or a real user. After this, the system catches it automatically right after deployment, before anyone else sees it.</p>
+      <div class="cs-stats">
+        <div class="cs-stat"><span class="n">~3 h</span><p>Manual QA per deployment before the suite existed</p></div>
+        <div class="cs-stat"><span class="n">413</span><p>Automated tests running across the full site</p></div>
+        <div class="cs-stat"><span class="n">All</span><p>Interactive components in the suite are checked in their open states</p></div>
+      </div>
+      <ul class="cs-list"><li>Every interactive UI state, including open cart, open menu, open drawers, and wishlist, is verified after every single deployment</li><li>Visual regressions are surfaced automatically before any client or end user encounters them</li><li>Desktop and mobile parity is verified programmatically rather than assumed or spot-checked</li><li>Design intent is codified in running tests, not just documented in a Figma file that nobody checks against</li><li>The development team receives specific failure context (the exact step, selector, and viewport) instead of vague reports that something looks wrong</li></ul>
+    </section>
+
+    <section id="takeaway">
+      <div class="cs-eyebrow">07 · WHAT THIS SHOWS</div>
+      <h2>A designer who owns the full delivery.</h2>
+      <p>Most designers consider the job done when the design file is handed over. I consider it done when the experience is working correctly in the browser, at every viewport, on every page, after every deployment. That is a fundamentally different standard, and this project is evidence that I hold myself to it.</p>
+      <p>Building this system required thinking like a designer, a QA tester, and a systems thinker at the same time. Understanding the design deeply enough to know what "correct" looks like. Understanding the site structure well enough to prioritize coverage where it matters most. And using AI tools well enough to turn weeks of potential manual work into something that runs in five minutes.</p>
+      <div class="cs-col-2">
+        <div><h3>Interactive states over page loads</h3><p>Pages load. The things that break are the interactive states: open carts, expanded menus, triggered drawers. Always start the test suite there.</p></div>
+        <div><h3>AI as execution, designer as direction</h3><p>Claude generated the tests. I decided what to test, why it mattered, and what good coverage looked like. The combination is what made this scalable.</p></div>
+        <div><h3>Mobile is a separate product</h3><p>Desktop and mobile have completely different failure modes. They need separate test contexts, not a shared one.</p></div>
+        <div><h3>Soft assertions reduce noise</h3><p>Marking dynamic content as optional keeps the suite trustworthy. A test that false-fails constantly is worse than no test at all.</p></div>
+      </div>
+      <blockquote class="cs-quote">Automated QA is not a developer tool that designers happen to use. It is a design tool. It is how you make sure what you designed is what actually got built.</blockquote>
+    </section>
+  </article>
+</div>
+<section class="next-case" data-tone="dark" aria-labelledby="next-title">
+  <p class="eyebrow">Next case study</p>
+  <h2 class="d2" id="next-title">Growing conversion +116% in the DACH market</h2>
+  <p>Localized, trust-first landing pages for DSCommerce, tested every week.</p>
+  <a class="rbtn light" href="case-study-dscommerce.html"><span class="lbl">Read case study</span></a>
+</section>
+</main>
+<footer class="footer">
+  <p class="footer__copy">© 2026 Vita Addelia</p>
+  <ul class="footer__links">
+    <li><a href="https://www.linkedin.com/in/vitaaddelia/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="mailto:hola.vitaaddelia@gmail.com">Email</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="Vita-Addelia-Resume.pdf" target="_blank" rel="noopener">PDF</a></li>
+  </ul>
+</footer>
+</div>
+</div>
+<script>window.SITE_GREETINGS = ['welcome!', "hi, I'm Vita", 'drag the icons around', 'hover a project to peek', 'I find the angle that sells', 'then I design the page'];</script>
+<script src="js/main.js?v=a7cf659f" defer></script>
+</body>
+</html>
