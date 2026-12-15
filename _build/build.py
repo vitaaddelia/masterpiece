@@ -26,7 +26,7 @@ SITE = {
     "resume_pdf": "Vita-Addelia-Resume.pdf",
     "url": "https://vitadesign.vercel.app",
     "year": 2026,
-    "status": "Now at BlazeCommerce",
+    "status": "Available for new opportunities",
     "where": "Remote · works from anywhere",
 }
 
