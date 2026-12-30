@@ -7,7 +7,7 @@ writing and contact pages are generated from the data below.
 
     python3 build.py        # rebuilds ./site (css/style.css and js/main.js are left alone)
 """
-import hashlib, html, pathlib, re, shutil, subprocess
+import datetime, hashlib, html, json, pathlib, re, shutil, subprocess
 
 HERE = pathlib.Path(__file__).parent
 SRC = HERE / "source"
@@ -32,35 +32,39 @@ SITE = {
 
 # ---------- Selected work (home icons + works page) ----------
 WORK = [
+    dict(id="blazecommerce", href="case-study-blazecommerce.html", title="From dark mode to a site that feels easy to talk to", label="BlazeCommerce",
+         org="BlazeCommerce · Live 2026", kinds=["cro", "ux"], kind="Creative & CRO · UI/UX", proof="Live redesign",
+         line="An agency website goes from dark and technical to light and friendly. Early numbers from Google included, with what they don't prove.",
+         img="Images/card-blazecommerce.jpg", icon="assets/logos/blazecommerce.svg", cta="Read case study"),
+    dict(id="bonza", href="case-study-bonza.html", title="How much should I feed my dog? Answered before checkout", label="Bonza",
+         org="Bonza · Live", kinds=["cro", "ux"], kind="Creative & CRO · UI/UX", proof="Live meal plan",
+         line="Five short steps lead to a daily portion, a cost per day and a delivery timed to the bag. Plus the AI check-ins I designed as the next step.",
+         img="Images/card-bonza.jpg", icon="assets/logos/bonza.svg", cta="Read case study"),
+    dict(id="notes", href="case-study-notes-payslip.html", title="Doctors can't read their payslip", label="NOTES ERP",
+         org="NOTES Healthcare ERP · Web app + mobile · 2022–24", kinds=["ux"], kind="UI/UX",
+         line="How doctors read, trace and dispute their pay, redesigned from summary to patient-level detail. With the mobile screens and the design system behind them.",
+         img="Images/card-doctor-finance.jpg", icon="assets/logos/notes.svg", proof="Healthcare product", cta="Read case study"),
     dict(id="catalog-heist", href="case-study-catalog-heist.html", title="The Catalog Heist", label="Alternate Worlds",
          org="Alternate Worlds · 2026", kinds=["cro", "ux"], kind="Creative & CRO · UI/UX",
          line="Category, sub-category and results collapsed into one page. Launch metrics pending.",
-         img="Images/Alternate worlds Hero.gif", icon="assets/logos/alternate-worlds.webp", cta="Read case study"),
-    dict(id="bonza", href="case-study-bonza.html", title="An AI meal plan that proposes, explains, and waits for a yes", label="Bonza",
-         org="Bonza · 2025", kinds=["cro", "ux"], kind="Creative & CRO · UI/UX",
-         line="UX for AI: a meal plan that keeps learning after checkout, with the owner confirming every change. In staging.",
-         img="Images/laptop-bonza.jpg", icon="assets/logos/bonza.svg", cta="Read case study"),
-    dict(id="notes", href="case-study-notes-payslip.html", title="Doctors can't read their payslip", label="NOTES ERP",
-         org="NOTES Healthcare ERP · Web app + mobile · 2022–24", kinds=["ux"], kind="UI/UX",
-         line="A 70% usage jump after redesigning how doctors read, trace and dispute their pay. Now with the mobile screens and the design system behind them.",
-         img="Images/card-doctor-finance.jpg", icon="assets/logos/notes.svg", cta="Read case study"),
+         img="Images/Alternate worlds Hero.gif", icon="assets/logos/alternate-worlds.webp", proof="500,000+ products", cta="Read case study"),
     dict(id="qa", href="case-study-qa-automation.html", title="I build designs. I make sure they work.", label="QA automation",
          org="UI/UX + AI + QA automation", kinds=["ux"], kind="UI/UX",
          line="413 automated tests covering 200+ pages, run with a single API call.",
-         img="Images/card-qa-automation.jpg", icon="assets/logos/qa.svg", cta="Read case study"),
+         img="Images/card-qa-automation.jpg", icon="assets/logos/qa.svg", proof="200+ pages checked", cta="Read case study"),
+    dict(id="dscommerce", href="case-study-dscommerce.html", title="29+ landing pages for shoppers who check the details first", label="DSCommerce",
+         org="DSCommerce · DACH market · 2025–26", kinds=["cro"], kind="Creative & CRO",
+         line="Growth landing pages for European e-commerce brands. Clarity heatmaps and session recordings showed where buyers hesitated; A/B tests decided what stayed.",
+         stats="29+ landing pages · 3 countries · 1 modular system", img="Images/card-dscommerce.jpg", icon="assets/logos/dscommerce.svg",
+         proof="29+ landing pages", cta="Read case study"),
     dict(id="film", href="works.html#film", title="The buy button has to earn the click", label="Aura film",
          org="Aura · 2026", kinds=["cro"], kind="Creative & CRO",
          line="A 43-second case study film about the Aura store's buy button and the trust signals around it.",
-         img="Images/aura-film-poster.jpg", icon="assets/logos/aura.svg", cta="Watch the film", video="videos/aura-film-720.mp4"),
-    dict(id="dscommerce", href="case-study-dscommerce.html", title="29+ landing pages, one testing loop", label="DSCommerce",
-         org="DSCommerce · DACH market · 2025–26", kinds=["cro"], kind="Creative & CRO",
-         line="Growth landing pages for European e-commerce brands. Clarity heatmaps and session recordings showed where buyers hesitated; A/B tests decided what stayed.",
-         stats="+116% conversion · 29+ landing pages · 2.3× ROAS", img=None, icon="assets/logos/dscommerce.svg",
-         cta="Read case study"),
+         img="Images/aura-film-poster.jpg", icon="assets/logos/aura.svg", proof="43-second film", cta="Watch the film", video="videos/aura-film-720.mp4"),
 ]
 
 EXPLORATIONS = [
-    ("Alternate Worlds", "Search rebuild", "catalog-heist"), ("Bonza", "AI onboarding", "bonza"),
+    ("Alternate Worlds", "Search rebuild", "catalog-heist"), ("Bonza", "Meal plan", "bonza"),
     ("Notes ERP", "Doctor finance", "doctor-finance"), ("QA automation", "Ghost Inspector + Claude", "qa-automation"),
     ("Alternate Worlds", "Category pages", "catalog-full"), ("Feel1 Tallow", "Landing page", "feel1-tallow"),
     ("Design system", "Multi-brand", "design-system"), ("Byron Bay Candles", "Mobile checkout", "checkout"),
@@ -69,13 +73,13 @@ EXPLORATIONS = [
     ("Travel", "Website", "travel"), ("UX audit", "Jewelry store", "jewelry-audit"),
     ("Healthcare ERP", "Landing page", "healthcare-saas"), ("The Holy Art", "Website", "holy-art"),
     ("SaaS", "Dashboard", "saas-dashboard"), ("Fashion", "Sign-up form", "fashion-signup"),
-    ("Performance", "Speed audit", "speed-audit"), ("Education", "Website", "education"),
+    ("BlazeCommerce", "Website redesign", "blaze"), ("Education", "Website", "education"),
 ]
 
-IMPACT = [("+116%", "conversion lift across 29+ DACH landing pages", "DSCommerce"),
-          ("2.3×", "return on ad spend from better discovery and purchase journeys", "DSCommerce"),
-          ("+25%", "conversion from redesigned discovery and purchase flows", "BlazeCommerce"),
-          ("+1125%", "active user growth I contributed to", "NOTES Healthcare ERP")]
+IMPACT = [("4×", "as many searches on Google's first page in six weeks (69 to 281), alongside new pages and SEO work", "BlazeCommerce website"),
+          ("29+", "localized landing pages for Germany, Austria and Switzerland", "DSCommerce"),
+          ("19+", "e-commerce sites across Shopify, WooCommerce, WordPress and Framer", "BlazeCommerce"),
+          ("413", "automated tests that check my designs still work, across 200+ pages", "QA automation")]
 
 APPROACH = [("Research", "Customer reviews, interviews, analytics, heatmaps and session recordings in Microsoft Clarity and Google Analytics, to find where people hesitate."),
             ("Angle", "Turn that friction into a message: the promise, the proof, and the objection the page has to answer."),
@@ -92,9 +96,9 @@ SERVICES = [("Creative strategy & CRO", "The angle and the page that sell",
 
 TOOLS = ["Figma", "Framer", "Shopify", "WooCommerce", "Microsoft Clarity", "Google Analytics", "Claude & Claude Code", "Cursor", "Ghost Inspector"]
 
-EXPERIENCE = [("2024 – Now", "BlazeCommerce", "Product Designer (E-commerce)", "19+ e-commerce sites across Shopify, WooCommerce, WordPress and Framer. +40% organic traffic, +25% conversion."),
-              ("2025 – 2026", "DSCommerce", "Product Designer (Growth & Commerce)", "29+ landing pages for the DACH market. +116% conversion and 2.3× ROAS through UX and A/B testing."),
-              ("2022 – 2024", "NOTES Healthcare ERP", "Senior Product Designer", "Multi-role workflows for hospitals and clinics. Contributed to +1,125% active user growth."),
+EXPERIENCE = [("2024 – Now", "BlazeCommerce", "Product Designer (E-commerce)", "19+ e-commerce sites across Shopify, WooCommerce, WordPress and Framer. Plus a redesign of the agency's own website."),
+              ("2025 – 2026", "DSCommerce", "Product Designer (Growth & Commerce)", "29+ landing pages for the DACH market, alongside BlazeCommerce in separate working hours. Built on one modular, trust-first page system."),
+              ("2022 – 2024", "NOTES Healthcare ERP", "Senior Product Designer", "Full product designer for hospitals and clinics, from the design system to product launch and QA."),
               ("2022", "Kampus Indonesia", "UX Designer", "Responsive learning experiences for an online education platform, shaped by usability tests and interviews."),
               ("2021", "Diceritain", "Lead UX Designer", "A mental-health peer-support app: its first design system, plus research that supported 27,000+ session hours.")]
 
@@ -151,9 +155,53 @@ def extract_main(name):
 
 
 # ---------- shell ----------
-def head(title, desc, og="", extra_css=False):
+def clean_url(path):
+    stem = path.removesuffix(".html")
+    return SITE["url"] + "/" + ("" if stem == "index" else stem)
+
+
+def structured_data(path, title, desc, og):
+    """What search engines read: who Vita is, and what kind of page this is."""
+    u, home = clean_url(path), SITE["url"] + "/"
+    person = {"@type": "Person", "@id": home + "#person", "name": SITE["name"], "jobTitle": "Creative Strategist & UI/UX Designer", "url": home,
+              "image": home + "Images/og-home.jpg", "email": "mailto:" + SITE["email"], "sameAs": [SITE["linkedin"]],
+              "worksFor": {"@type": "Organization", "name": "BlazeCommerce", "url": "https://blazecommerce.io/"},
+              "knowsAbout": ["UI/UX design", "Product design", "E-commerce UX", "Landing page design", "Design systems", "UX research", "Healthcare ERP", "UX for AI", "WooCommerce", "Shopify", "Figma"]}
+    site = {"@type": "WebSite", "@id": home + "#website", "url": home, "name": SITE["name"], "inLanguage": "en", "publisher": {"@id": home + "#person"}}
+    base = {"@id": u + "#page", "url": u, "name": title, "description": desc, "inLanguage": "en", "isPartOf": {"@id": home + "#website"}}
+    name = title.split(" | ")[0]
+    if path.startswith("article-"):
+        src = (SRC / path).read_text()
+        pub = re.search(r'"datePublished": "([^"]+)"', src)
+        node = base | {"@type": "BlogPosting", "headline": name, "image": og, "mainEntityOfPage": u, "author": {"@id": home + "#person"}}
+        if pub:
+            node["datePublished"] = pub.group(1)
+    elif path.startswith("case-study-"):
+        node = base | {"@type": "CreativeWork", "headline": name, "image": og, "genre": "UX case study", "author": {"@id": home + "#person"}}
+    elif path in ("index.html", "about.html", "resume.html"):
+        node = base | {"@type": "ProfilePage", "mainEntity": {"@id": home + "#person"}}
+    else:
+        node = base | {"@type": "ContactPage" if path == "contact.html" else "CollectionPage"}
+    graph = [site, person, node]
+    if path.startswith(("article-", "case-study-")):
+        parent = ("Writing", "writing") if path.startswith("article-") else ("Works", "works")
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": home},
+            {"@type": "ListItem", "position": 2, "name": parent[0], "item": home + parent[1]},
+            {"@type": "ListItem", "position": 3, "name": name, "item": u}]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def head(title, desc, og="", extra_css=False, path="index.html"):
     og = og or f"{SITE['url']}/Images/og-home.jpg"
     css2 = f'\n<link rel="stylesheet" href="css/content.css?v={ver("css/content.css")}">' if extra_css else ""
+    if path == "404.html":
+        seo = '<meta name="robots" content="noindex">'
+    else:
+        kind = "article" if path.startswith("article-") else "website"
+        seo = (f'<link rel="canonical" href="{clean_url(path)}">\n<meta property="og:url" content="{clean_url(path)}">\n<meta property="og:type" content="{kind}">\n'
+               f'<meta property="og:site_name" content="{SITE["name"]}">\n<meta name="robots" content="index, follow, max-image-preview:large">\n'
+               f'<script type="application/ld+json">{structured_data(path, title, desc, og)}</script>')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,7 +212,9 @@ def head(title, desc, og="", extra_css=False):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{e(og)}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+{seo}
 <meta name="theme-color" content="#e9eef7">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -182,7 +232,7 @@ def head(title, desc, og="", extra_css=False):
 
 def topbar(active):
     links = "".join(
-        f'<a class="nav__item" href="{h}"{" aria-current=\"page\"" if n == active else ""}><small>{i}</small><span data-roll="{n}"></span></a>'
+        f'<a class="nav__item" href="{h}"{" aria-current=\"page\"" if n == active else ""}><small>{i}</small><span data-roll="{n}">{n}</span></a>'
         for i, (h, n) in enumerate(NAV, 1))
     return f"""<header class="topbar">
   <nav class="nav" aria-label="Main">
@@ -193,7 +243,7 @@ def topbar(active):
   <div class="actions">
     <span class="pill pill--where">{e(SITE['where'])}</span>
     <span class="pill"><span class="dot" aria-hidden="true"></span>{e(SITE['status'])}</span>
-    <a class="pill pill--dark" href="mailto:{SITE['email']}"><span data-roll="Contact me"></span>{ARROW}</a>
+    <a class="pill pill--dark" href="mailto:{SITE['email']}"><span data-roll="Contact me">Contact me</span>{ARROW}</a>
   </div>
 </header>
 """
@@ -219,7 +269,7 @@ def footer():
 
 
 def page(path, title, desc, active, body, home=False, og="", content=False):
-    out = head(title, desc, og, content) + f'<div class="scroller{" home" if home else ""}">\n' + topbar(active) + body + footer()
+    out = head(title, desc, og, content, path) + f'<div class="scroller{" home" if home else ""}">\n' + topbar(active) + body + footer()
     (ROOT / path).write_text(out)
 
 
@@ -333,9 +383,9 @@ def build():
     n = SITE["name"]
 
     # Home
-    files = "".join(f"""<a class="file is-hidden" href="{w['href']}" data-ql-img="{e(w['img'] or 'Images/og-home.jpg')}" data-ql-title="{e(w['label'])}" data-ql-kind="{e(w['kind'])}" data-ql-line="{e(w['title'])}"><span class="file__icon"><img src="{w['icon_src']}" width="64" height="64" alt="" draggable="false"></span><span class="file__label">{e(w['label'])}</span><span class="sr-only"> — {e(w['title'])}</span></a>""" for w in WORK)
+    files = "".join(f"""<a class="file is-hidden" href="{w['href']}" data-ql-img="{e(w['img'] or 'Images/og-home.jpg')}" data-ql-title="{e(w['label'])}" data-ql-kind="{e(w['kind'])}" data-ql-line="{e(w['title'])}"><span class="file__icon"><img src="{w['icon_src']}" width="64" height="64" alt="" draggable="false"></span><span class="file__label">{e(w['label'])}</span><span class="file__proof">{e(w['proof'])}</span><span class="sr-only"> — {e(w['title'])}</span></a>""" for w in WORK)
     page("index.html", "Vita Addelia | Creative Strategist & UI/UX Designer for DTC Brands",
-         "Vita Addelia is a creative strategist and UI/UX designer for DTC brands: landing pages and CRO (+116% conversion, 2.3× ROAS) plus product UX for e-commerce and healthcare.",
+         "Vita Addelia is a creative strategist and UI/UX designer for DTC brands: landing pages, live store redesigns and product UX for e-commerce and healthcare.",
          "Home", f"""<main>
 <h1 class="sr-only">Vita Addelia, creative strategist and UI/UX designer for DTC brands</h1>
 <div class="stage"><div class="stage__origin">
@@ -356,13 +406,13 @@ def build():
     chips = "".join(f'<span class="chip">{e(t)}</span>' for t in TOOLS)
     rows = "".join(f"<li><span>{e(when)}</span><span><b>{e(co)}</b><em>{e(role)}</em></span><span>{e(d)}</span></li>" for when, co, role, d in EXPERIENCE)
     quotes = "".join(f'<figure class="quote reveal"><blockquote>“{e(q)}”</blockquote><figcaption><img src="Images/{img}" alt="" width="40" height="40" loading="lazy"><span><b>{e(who)}</b><small>{e(role)}</small></span></figcaption></figure>' for who, role, img, q in TESTIMONIALS)
-    page("about.html", f"About | {n}", "About Vita Addelia: how she works, what she does, where she's worked and what people say about working with her.", "About", f"""<main class="page"><div class="wrap">
+    page("about.html", f"About {n} | UI/UX & Product Designer", "About Vita Addelia: how she works, what she does, where she's worked and what people say about working with her.", "About", f"""<main class="page"><div class="wrap">
   <section class="about-hero">
     {avatar(' aria-hidden="true"')}
     <h1 class="lead words">I find the angle that sells, design the page that converts it, and build product UI people can actually use.</h1>
-    <button class="pill pill--dark scroll-btn" type="button" data-scroll-to="#numbers"><span data-roll="Scroll"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7.25 2v9.6L3.06 7.4 2 8.46l6 6 6-6-1.06-1.06-4.19 4.2V2h-1.5Z"/></svg></button>
+    <button class="pill pill--dark scroll-btn" type="button" data-scroll-to="#numbers"><span data-roll="Scroll">Scroll</span><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M7.25 2v9.6L3.06 7.4 2 8.46l6 6 6-6-1.06-1.06-4.19 4.2V2h-1.5Z"/></svg></button>
   </section>
-  <section class="split" id="numbers"><h2>Numbers that moved</h2><div><p class="muted">Results from the DTC stores, landing pages and products I've designed. From my resume, each tied to the role it came from.</p><div class="stats stats--4">{impact}</div></div></section>
+  <section class="split" id="numbers"><h2>Work in numbers</h2><div><p class="muted">What I can count, and where it comes from.</p><div class="stats stats--4">{impact}</div></div></section>
   <section class="split reveal" id="approach"><h2>How I work</h2><div><p class="muted">One loop from research to result. It's the same whether the job is a landing page that has to sell or a workflow that has to make sense.</p><ol class="steps">{steps}</ol></div></section>
   <section class="split" id="services"><h2>What I do</h2><div class="svc-grid">{svc}</div></section>
   <section class="split reveal"><h2>Tools I use daily</h2><div class="chips">{chips}</div></section>
@@ -390,12 +440,12 @@ def build():
 </{tag}>"""
     cards = "".join(card(w, i) for i, w in enumerate(WORK))
     gallery = "".join(f'<button class="shot reveal" type="button" data-full="Images/laptop-{f}.jpg"><img src="Images/laptop-{f}.jpg" alt="{e(a)}: {e(b)}" loading="lazy"><span><b>{e(a)}</b> {e(b)}</span></button>' for a, b, f in EXPLORATIONS)
-    page("works.html", f"Works | {n}", "Selected work by Vita Addelia: creative strategy and CRO for DTC brands, and UI/UX for e-commerce, healthcare and AI products.", "Works", f"""<main class="page"><div class="wrap">
+    page("works.html", f"UI/UX & E-commerce Case Studies | {n}", "Selected work by Vita Addelia: creative strategy and CRO for DTC brands, and UI/UX for e-commerce, healthcare and AI products.", "Works", f"""<main class="page"><div class="wrap">
   <section class="intro-block"><h1 class="lead words">Two halves of one job: the angle and the page that sell, and the product UI people can actually use.</h1></section>
   <div class="filters" role="group" aria-label="Filter work">
-    <button class="chip is-on" type="button" data-filter="all">All <small>6</small></button>
-    <button class="chip" type="button" data-filter="cro" id="cro">Creative strategy &amp; CRO <small>4</small></button>
-    <button class="chip" type="button" data-filter="ux" id="ux">UI/UX &amp; product <small>4</small></button>
+    <button class="chip is-on" type="button" data-filter="all">All <small>{len(WORK)}</small></button>
+    <button class="chip" type="button" data-filter="cro" id="cro">Creative strategy &amp; CRO <small>{sum("cro" in w["kinds"] for w in WORK)}</small></button>
+    <button class="chip" type="button" data-filter="ux" id="ux">UI/UX &amp; product <small>{sum("ux" in w["kinds"] for w in WORK)}</small></button>
   </div>
   <div class="works-grid">{cards}</div>
   <section class="gallery-head" id="explorations"><p class="eyebrow">More explorations</p><h2 class="display-2">E-commerce stores, UX audits, dashboards and more.</h2></section>
@@ -422,7 +472,7 @@ def build():
   <div class="work__media"><img src="{e(a['img'])}" alt="{e(a['alt'])}" loading="lazy"></div>
   <div class="article__body"><span class="work__kind">{e(a['tag'])}</span><h2 class="work__title">{e(a['h'])}</h2><p class="work__line">{e(a['p'])}</p><span class="link-arrow">Read article {NEXT}</span></div>
 </a>""" for i, a in enumerate(items))
-    page("writing.html", f"Writing | {n}", "Notes on product design by Vita Addelia: visual hierarchy, research, accessibility, interaction design and process, with examples from real projects.", "Writing", f"""<main class="page"><div class="wrap">
+    page("writing.html", f"Writing on UX & Product Design | {n}", "Notes on product design by Vita Addelia: visual hierarchy, research, accessibility, interaction design and process, with examples from real projects.", "Writing", og=f"{SITE['url']}/Images/og-writing.jpg", body=f"""<main class="page"><div class="wrap">
   <section class="intro-block"><h1 class="lead words">Notes on product design. What I have learned designing e-commerce and healthcare products, with examples from real projects.</h1></section>
   <div class="works-grid">{acards}</div>
 </div></main>
@@ -432,7 +482,7 @@ def build():
     cc = [("Email", SITE["email"], f"mailto:{SITE['email']}"), ("LinkedIn", "Let's connect", SITE["linkedin"]),
           ("Resume", "Read online", "resume.html"), ("Resume", "Download PDF", SITE["resume_pdf"])]
     grid = "".join(f'<a class="contact__card reveal" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if h.startswith("http") or h.endswith(".pdf") else ""}><small>{a}</small><span>{b} {NEXT}</span></a>' for a, b, h in cc)
-    page("contact.html", f"Contact | {n}", "Get in touch with Vita Addelia.", "Contact", f"""<main class="page"><div class="wrap">
+    page("contact.html", f"Contact {n} | Remote UI/UX Designer", "Contact Vita Addelia, a remote UI/UX and product designer for e-commerce, healthcare and AI products. Email, LinkedIn and resume.", "Contact", f"""<main class="page"><div class="wrap">
   <section class="contact">
     <p class="eyebrow">Say hello.</p>
     <h1 class="display">Need an angle that sells, a page that converts, or a product people can use?</h1>
@@ -451,14 +501,14 @@ def build():
         title, desc, og, main = extract_main(f)
         if f.name == "case-study-qa-automation.html":  # QA now leads on to DSCommerce, which leads to Catalog Heist
             main = re.sub(r'(<h2 class="d2" id="next-title">)[^<]*(</h2>\s*<p>)[^<]*(</p>\s*<a class="rbtn light" href=")[^"]*',
-                          r'\1Growing conversion +116% in the DACH market\2Localized, trust-first landing pages for DSCommerce, tested every week.\3case-study-dscommerce.html', main)
+                          r'\g<1>29+ landing pages for shoppers who check the details first\g<2>Localized, trust-first landing pages for DSCommerce.\g<3>case-study-dscommerce.html', main)
         active = "Writing" if f.name.startswith("article-") else ("About" if f.name == "resume.html" else "Works")
         page(f.name, title, desc, active, f'<main class="content" id="top">{main}</main>\n', og=og, content=True)
 
     # 404
     page("404.html", f"Not found | {n}", "This page doesn't exist.", "", f"""<main class="page"><div class="wrap"><section class="about-hero">
   {avatar(' aria-hidden="true"')}<h1 class="display">This page doesn't exist.</h1><p class="muted">It may have moved. Try the work instead.</p>
-  <a class="pill pill--dark" href="/works.html"><span data-roll="See the work"></span></a></section></div></main>
+  <a class="pill pill--dark" href="/works.html"><span data-roll="See the work">See the work</span></a></section></div></main>
 """)
     t = (ROOT / "404.html").read_text()
     for a in ('href="css/', 'href="Images/', 'src="Images/', 'src="js/', 'href="site.', 'href="index.html', 'href="about.html', 'href="works.html',
@@ -471,7 +521,7 @@ def build():
     pages = ["", "about", "works", "writing", "contact", "resume"] + sorted(
         p.stem for p in ROOT.glob("*.html") if p.stem.startswith(("case-study-", "article-")))
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"  <url><loc>{SITE['url']}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
+                                      + "".join(f"  <url><loc>{SITE['url']}/{p}</loc><lastmod>{datetime.date.today()}</lastmod></url>\n" for p in pages) + "</urlset>\n")
     print("built", ROOT, "-", len(list(ROOT.glob("*.html"))), "pages")
 
 

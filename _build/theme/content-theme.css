@@ -121,3 +121,8 @@
 @media (max-width: 560px) { .content .cs-hero--stats {grid-template-columns: 1fr; gap: 1.4rem;} }
 .content .cs-steps > div {background: #fff; border-radius: 18px; padding: 1.3rem 1.3rem 1.5rem;}
 .content .cs-step-n {display: block; font-family: var(--ui); font-size: .8rem; color: var(--muted, #8a8f9c); margin-bottom: 1.4rem;}
+
+/* phone screenshot next to copy */
+.content .cs-flow-img--phone { max-width: 300px; margin-inline: auto; }
+.content .cs-meta-value a { text-decoration: underline; text-underline-offset: 3px; }
+.content .cs-summary > div { padding: 14px 16px; }

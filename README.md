@@ -18,7 +18,7 @@ Then open http://localhost:8000. Opening `index.html` by double-clicking also wo
 | Layout and look | `css/style.css` |
 | Interactions (avatar, menu, filters, gallery) | `js/main.js` |
 | Texts on home, about, works, writing, contact | top of `_build/build.py` (`SITE`, `WORK`, `IMPACT`, `EXPERIENCE`, `TESTIMONIALS`...) |
-| Case studies, articles, résumé | `_build/source/*.html` (DSCommerce: `_build/theme/pages/case-study-dscommerce.html`) |
+| Case studies, articles, résumé | `_build/source/*.html` (DSCommerce and BlazeCommerce: `_build/theme/pages/`) |
 | Look of case studies and articles | `_build/theme/content-theme.css` |
 | Home page logos | `_build/theme/logos/` |
 | Avatar frames | `_build/theme/avatar/` (names are listed in `_build/avatar-prompts.md`) |

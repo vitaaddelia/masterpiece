@@ -210,6 +210,7 @@ a:hover .roll__b span, button:hover .roll__b span { transform: translateY(0); }
 }
 .file__icon img { width: 100%; height: 100%; }
 .file__label { white-space: nowrap; font-size: 13px; padding: 2px 8px; border-radius: 6px; transition: background .2s, color .2s; }
+.file__proof { white-space: nowrap; margin-top: -8px; font-size: 11.5px; color: var(--ink-2); }
 .file:hover .file__icon, .file:focus-visible .file__icon { transform: scale(1.1) rotate(-4deg); }
 .file:hover .file__label, .file:focus-visible .file__label { background: var(--accent); color: var(--white); }
 .file.dragging { transition: none; z-index: 5; }
@@ -405,6 +406,7 @@ a:hover .roll__b span, button:hover .roll__b span { transform: translateY(0); }
   .file { width: 74px; }
   .file__icon { width: 52px; height: 52px; border-radius: 13px; }
   .file__label { font-size: 12px; }
+  .file__proof { display: none; }
   .footer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .footer__links { grid-column: 1; justify-self: center; }
   .rows li { grid-template-columns: 1fr auto; }

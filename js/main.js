@@ -30,6 +30,7 @@
   $$("[data-roll]").forEach((el) => {
     const text = el.dataset.roll;
     const letters = [...text].map((c, i) => `<span style="--i:${i}">${c === " " ? "&nbsp;" : c}</span>`).join("");
+    el.textContent = "";   // the plain word in the HTML is for search engines and no-script visitors
     el.insertAdjacentHTML("beforeend",
       `<span class="sr-only">${text}</span><span class="roll" aria-hidden="true"><span class="roll__a">${letters}</span><span class="roll__b">${letters}</span></span>`);
   });
@@ -292,7 +293,7 @@
     let shown = 0;
     const progress = () => {
       const loaded = imgs.filter((i) => i.complete).length / Math.max(1, imgs.length);
-      const timed = Math.min(1, (performance.now() - start) / 1400);
+      const timed = Math.min(1, (performance.now() - start) / 600);
       const target = Math.min(loaded, timed) * 100;
       shown += (target - shown) * .18;
       bubble.textContent = `loading ${Math.round(shown)}%`;
